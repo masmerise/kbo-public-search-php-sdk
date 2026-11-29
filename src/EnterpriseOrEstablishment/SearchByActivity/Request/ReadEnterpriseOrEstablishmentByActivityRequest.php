@@ -28,7 +28,7 @@ final class ReadEnterpriseOrEstablishmentByActivityRequest extends Request
         $flag = static fn (bool $value) => $value ? 'true' : 'false';
 
         return [
-            Node::element('mes:ActivityFilter', array_map(static fn (string $code) => Node::element('mes:ActivityCode', $code), $this->activities->toArray())),
+            Node::element('mes:ActivityFilter', array_map(Node::element('mes:ActivityCode', ?), $this->activities->toArray())),
             $this->location->toNode(),
             Node::element('mes:EnterprisePhysicalPersonFilter', $flag($this->filter->enterprisePhysicalPerson)),
             Node::element('mes:EnterpriseLegalPersonFilter', $flag($this->filter->enterpriseLegalPerson)),

@@ -49,7 +49,7 @@ final readonly class LocationFilter
     {
         return Node::element('mes:LocationFilter', [
             Node::element("mes:{$this->filter}", array_map(
-                fn (string $code) => Node::element("mes:{$this->element}", $code),
+                Node::element("mes:{$this->element}", ?),
                 $this->codes,
             )),
         ]);
