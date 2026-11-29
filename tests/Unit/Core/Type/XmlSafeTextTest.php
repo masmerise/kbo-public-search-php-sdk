@@ -45,7 +45,7 @@ final class XmlSafeTextTest extends TestCase
             'house number' => HouseNumber::fromString(...),
             'part of street name' => PartOfStreetName::fromString(...),
             'authorization code' => AuthorizationSearchCode::fromString(...),
-            'phoneme' => static fn (string $value) => Phonemes::of($value),
+            'phoneme' => Phonemes::of(?),
         ];
 
         foreach ($types as $name => $build) {

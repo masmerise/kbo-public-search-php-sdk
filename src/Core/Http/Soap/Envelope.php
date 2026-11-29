@@ -48,7 +48,7 @@ final readonly class Envelope
                 ], ['soapenv:mustUnderstand' => '1']),
                 Node::element('mes:RequestContext', [
                     Node::element('mes:Id', $requestId),
-                    ...array_map(static fn (string $language) => Node::element('mes:Language', $language), $languages->toArray()),
+                    ...array_map(Node::element('mes:Language', ?), $languages->toArray()),
                 ]),
             ]),
             Node::element('soapenv:Body', [

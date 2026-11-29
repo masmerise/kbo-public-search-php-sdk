@@ -29,7 +29,7 @@ final class ReadEnterpriseByPhonemeRequest extends Request
     public function message(): array
     {
         return [
-            ...array_map(static fn (string $phoneme) => Node::element('mes:Phoneme', $phoneme), $this->phonemes->toArray()),
+            ...array_map(Node::element('mes:Phoneme', ?), $this->phonemes->toArray()),
             ...($this->zipcode ? [Node::element('mes:Zipcode', $this->zipcode->toString())] : []),
             ...array_map(static fn (TypeOfEnterprise $type) => Node::element('mes:TypeOfEnterprise', $type->value), $this->types->toArray()),
             ...($this->juridicalForm ? [Node::element('mes:EnterpriseJuridicalForm', $this->juridicalForm->value)] : []),
